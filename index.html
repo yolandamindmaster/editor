@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía del Editor de Videos · YolandaMindMaster</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --card: #161e2e;
+    --border: #1e2d45;
+    --accent: #60a5fa;
+    --accent2: #f472b6;
+    --accent3: #f9a8d4;
+    --gold: #3b82f6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: center;
+    padding: 80px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(110,231,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(110,231,247,0.1);
+    border: 1px solid rgba(110,231,247,0.25);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+
+  .badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .tag strong { color: var(--accent2); }
+
+  /* STATS CARDS */
+  .stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .stat-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .stat-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .stat-card:nth-child(3)::before { background: linear-gradient(90deg, var(--gold), transparent); }
+
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card:nth-child(1) .num { color: var(--accent); }
+  .stat-card:nth-child(2) .num { color: var(--accent2); }
+  .stat-card:nth-child(3) .num { color: var(--gold); }
+
+  .stat-card .label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    margin: 0 72px;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 72px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 60px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .section p {
+    color: #94a3b8;
+    font-size: 16px;
+    max-width: 620px;
+    margin-bottom: 16px;
+  }
+
+  /* ROL CARDS */
+  .rol-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .rol-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .rol-card:hover {
+    border-color: rgba(110,231,247,0.3);
+    transform: translateY(-3px);
+  }
+
+  .rol-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .rol-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .rol-card .rol-detail {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .rol-card .rol-highlight {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* NEURODIVERGENCIA TAGS */
+  .neuro-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .neuro-tag {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+
+  .neuro-tag.tdah { background: rgba(110,231,247,0.08); border-color: rgba(110,231,247,0.3); color: var(--accent); }
+  .neuro-tag.autismo { background: rgba(167,139,250,0.08); border-color: rgba(167,139,250,0.3); color: var(--accent2); }
+  .neuro-tag.aacc { background: rgba(251,191,36,0.08); border-color: rgba(251,191,36,0.3); color: var(--gold); }
+
+  /* HERRAMIENTAS */
+  .tools-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 200px;
+  }
+
+  .tool-card .tool-icon { font-size: 30px; }
+  .tool-card h4 { font-size: 15px; font-weight: 700; color: var(--white); }
+  .tool-card p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  .tip-box {
+    background: rgba(110,231,247,0.05);
+    border: 1px solid rgba(110,231,247,0.15);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin-top: 24px;
+    max-width: 680px;
+  }
+
+  .tip-box p { color: #94a3b8; font-size: 14px; margin: 0; }
+  .tip-box strong { color: var(--accent); }
+
+  /* FLUJO TIMELINE */
+  .timeline {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 80px 1px 1fr;
+    gap: 0 24px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-time {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 4px;
+    text-align: right;
+  }
+
+  .tl-line {
+    background: var(--border);
+    position: relative;
+  }
+
+  .tl-line::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(110,231,247,0.15);
+  }
+
+  .tl-content { padding-left: 24px; }
+
+  .tl-content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .tl-content p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0;
+  }
+
+  /* ESTILO RULES */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .rule-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .rule-num {
+    width: 32px; height: 32px;
+    background: rgba(110,231,247,0.1);
+    border: 1px solid rgba(110,231,247,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .rule-card h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .rule-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* CHECKLIST */
+  .checklist {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 600px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #94a3b8;
+  }
+
+  .check-item::before {
+    content: '✓';
+    width: 20px; height: 20px;
+    background: rgba(110,231,247,0.1);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    flex-shrink: 0;
+    line-height: 20px;
+    text-align: center;
+  }
+
+  /* COMP */
+  .comp-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    margin-top: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .comp-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--accent2));
+  }
+
+  .comp-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .comp-amount sup {
+    font-size: 28px;
+    vertical-align: super;
+  }
+
+  .comp-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    margin-top: 0;
+  }
+
+  .comp-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #94a3b8;
+  }
+
+  .perk-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    flex-shrink: 0;
+  }
+
+  /* NORMAS */
+  .normas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .norma-card {
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid;
+  }
+
+  .norma-card.warn {
+    background: rgba(244,63,94,0.05);
+    border-color: rgba(244,63,94,0.2);
+  }
+
+  .norma-card.info {
+    background: rgba(110,231,247,0.05);
+    border-color: rgba(110,231,247,0.2);
+  }
+
+  .norma-card.grow {
+    background: rgba(167,139,250,0.05);
+    border-color: rgba(167,139,250,0.2);
+  }
+
+  .norma-card .ni { font-size: 24px; margin-bottom: 10px; }
+
+  .norma-card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .norma-card.warn h4 { color: #fb7185; }
+  .norma-card.info h4 { color: var(--accent); }
+  .norma-card.grow h4 { color: var(--accent2); }
+
+  .norma-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 72px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .ft-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  footer .ft-brand span { color: var(--accent); }
+  footer p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 24px; }
+    .stats { flex-direction: row; }
+    .stat-card { flex: 1; }
+    .section, .divider, footer { padding-left: 24px; padding-right: 24px; }
+    .divider { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">Posición Abierta · Marzo 2026</div>
+    <h1>Guía del <span>Editor/a</span> de Videos<br>YolandaMindMaster</h1>
+    <p class="hero-sub">Todo lo que necesitas saber para editar los reels de la cuenta de coaching neurodivergente más auténtica de habla hispana.</p>
+    <div class="hero-tags">
+      <span class="tag"><strong>TDAH</strong></span>
+      <span class="tag"><strong>Autismo nivel 1</strong></span>
+      <span class="tag"><strong>AACC</strong></span>
+      <span class="tag">Adultos · Familias</span>
+      <span class="tag">España · Latinoamérica</span>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat-card">
+      <div class="num">3</div>
+      <div class="label">Reels / día</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">6</div>
+      <div class="label">Días / semana</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">$250</div>
+      <div class="label">USD / mes</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 01 QUIÉN SOY -->
+<section class="section">
+  <div class="section-label">01 — Quién soy</div>
+  <h2>Bienvenido/a al equipo YolandaMindMaster</h2>
+  <p>Soy Yolanda, coach especializada en neurodivergencia: autismo nivel 1, TDAH (TDAH) y alta capacidad intelectual (AACC), frecuentemente en combinación. Trabajo 100% online vía Zoom con adultos y familias en España, Latinoamérica e internacionalmente.</p>
+  <p>Mi cuenta (@yolandamindmaster en TikTok e Instagram) es el principal canal para llegar a personas neurodivergentes que buscan entenderse, validarse y transformar su vida. El contenido no son "videos": es el primer punto de contacto de alguien que por primera vez ve a alguien hablar de lo que le pasa de verdad.</p>
+  <p style="color: #94a3b8;">El editor o editora que se una al equipo será parte clave de esa misión.</p>
+
+  <div class="neuro-tags">
+    <span class="neuro-tag tdah">🧠 TDAH</span>
+    <span class="neuro-tag autismo">🔷 Autismo nivel 1</span>
+    <span class="neuro-tag aacc">⭐ Alta capacidad (AACC)</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 ROL -->
+<section class="section">
+  <div class="section-label">02 — El rol</div>
+  <h2>¿Qué harás exactamente?</h2>
+  <div class="rol-grid">
+    <div class="rol-card">
+      <div class="rol-icon">🎬</div>
+      <h3>Editar Reels</h3>
+      <p class="rol-detail">Recibirás el video grabado + el guión y montarás el reel completo listo para publicar.</p>
+      <span class="rol-highlight">3 videos / día</span>
+    </div>
+    <div class="rol-card">
+      <div class="rol-icon">📅</div>
+      <h3>Lunes a sábado</h3>
+      <p class="rol-detail">Producción constante para mantener la frecuencia de publicación.</p>
+      <span class="rol-highlight">18 reels / semana</span>
+    </div>
+    <div class="rol-card">
+      <div class="rol-icon">⏱️</div>
+      <h3>Videos de ~2,5 minutos</h3>
+      <p class="rol-detail">Formato vertical dinámico y con alta retención. Sin silencios ni relleno innecesario.</p>
+      <span class="rol-highlight">~2 min 30 seg</span>
+    </div>
+    <div class="rol-card">
+      <div class="rol-icon">☁️</div>
+      <h3>Todo por Drive</h3>
+      <p class="rol-detail">Recibes los materiales por Google Drive y subes los entregables al mismo Drive.</p>
+      <span class="rol-highlight">Google Drive</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 HERRAMIENTAS -->
+<section class="section">
+  <div class="section-label">03 — Herramientas</div>
+  <h2>¿Con qué editas?</h2>
+  <p>La edición es ágil y directa. Debes dominar al menos una de estas herramientas:</p>
+
+  <div class="tools-row">
+    <div class="tool-card">
+      <span class="tool-icon">🎵</span>
+      <div>
+        <h4>TikTok Studio</h4>
+        <p>Editor oficial de TikTok</p>
+      </div>
+    </div>
+    <div class="tool-card">
+      <span class="tool-icon">✂️</span>
+      <div>
+        <h4>CapCut</h4>
+        <p>Editor móvil / desktop</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <p><strong>💡 Tip importante:</strong> El estilo de mis videos es directo, emocionalmente validador y muy claro. Texto en pantalla sincronizado con la voz, sin música de fondo, transiciones limpias, emojis estratégicos y muy buena legibilidad. Antes de empezar, estudia los videos de referencia de mi perfil @yolandamindmaster.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 04 FLUJO SEMANAL -->
+<section class="section">
+  <div class="section-label">04 — Flujo de trabajo</div>
+  <h2>Así funciona cada día</h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">Cada día<br>8:00 PM (Lima)</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h4>📦 Recepción de materiales</h4>
+        <p>Cada día a las 8:00 PM hora de Lima recibirás en el Google Drive los 3 videos grabados + guión del día. Debes confirmar la recepción en cuanto lleguen.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Esa noche o<br>al día siguiente</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h4>🎬 Edición</h4>
+        <p>Editas los 3 reels del día usando TikTok Studio o CapCut, siguiendo el guión y el estilo de marca. Tienes margen para organizarte dentro del plazo.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Día siguiente<br>máx. 4:00 PM (Lima)</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h4>☁️ Entrega obligatoria</h4>
+        <p>Los 3 videos editados deben estar subidos al Drive antes de las 4:00 PM del día siguiente, sin excepción. Así se garantiza la revisión y publicación a tiempo.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">Mensual<br>fecha fija</div>
+      <div class="tl-line"></div>
+      <div class="tl-content">
+        <h4>💰 Pago</h4>
+        <p>Se realiza el pago de $250 USD vía PayPal el mismo día acordado todos los meses, puntualmente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 05 ESTILO -->
+<section class="section">
+  <div class="section-label">05 — Estilo & calidad</div>
+  <h2>Reglas de edición que debes seguir siempre</h2>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-num">01</div>
+      <div>
+        <h4>Sigue el guión al pie de la letra</h4>
+        <p>Los subtítulos y textos en pantalla deben coincidir exactamente con el audio. No modifiques el mensaje.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">02</div>
+      <div>
+        <h4>Formato vertical 9:16</h4>
+        <p>Todos los videos son para TikTok e Instagram Reels. Resolución mínima 1080×1920.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">03</div>
+      <div>
+        <h4>Duración: ~2 min 30 seg</h4>
+        <p>Sin silencios ni relleno. Cortes limpios, ritmo fluido. Respeta la duración natural del guión.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">04</div>
+      <div>
+        <h4>Texto legible y en primer plano</h4>
+        <p>Fuentes grandes y limpias. El texto debe verse bien en pantalla móvil pequeña.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">05</div>
+      <div>
+        <h4>Sin música — solo voz</h4>
+        <p>Mis videos son solo voz hablada, sin música de fondo. Audio claro y sin ruido. NO agregues música.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">06</div>
+      <div>
+        <h4>Coherencia de marca</h4>
+        <p>Mantén el estilo visual de @yolandamindmaster. Claro, directo, emocionalmente cercano, emojis estratégicos.</p>
+      </div>
+    </div>
+    <div class="rule-card">
+      <div class="rule-num">07</div>
+      <div>
+        <h4>Nombre de archivo correcto</h4>
+        <p>Nombra cada archivo como: FECHA_VideoN.mp4<br>Ej: 23MAR_Video1.mp4</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 06 CHECKLIST -->
+<section class="section">
+  <div class="section-label">06 — Checklist del editor/a</div>
+  <h2>Antes de subir cada video al Drive, verifica:</h2>
+
+  <div class="checklist">
+    <div class="check-item">El video dura aproximadamente 2 minutos 30 segundos</div>
+    <div class="check-item">Está en formato vertical (9:16)</div>
+    <div class="check-item">El texto en pantalla coincide exactamente con el audio</div>
+    <div class="check-item">No hay música de fondo — solo la voz</div>
+    <div class="check-item">El video se ve bien en pantalla pequeña (móvil)</div>
+    <div class="check-item">El nombre del archivo es correcto (FECHA_VideoN.mp4)</div>
+    <div class="check-item">Está subido al Drive antes de las 4:00 PM del día siguiente (hora Lima)</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 07 COMPENSACIÓN -->
+<section class="section">
+  <div class="section-label">07 — Compensación</div>
+  <h2>Lo que recibes</h2>
+
+  <div class="comp-box">
+    <div class="comp-amount"><sup>$</sup>250<span style="font-size:28px">USD</span></div>
+    <p class="comp-sub">vía PayPal · mismo día cada mes · pago puntual</p>
+    <div class="comp-perks">
+      <div class="perk"><span class="perk-dot"></span>Trabajo remoto 100%</div>
+      <div class="perk"><span class="perk-dot"></span>Desde cualquier país</div>
+      <div class="perk"><span class="perk-dot"></span>Lunes a sábado</div>
+      <div class="perk"><span class="perk-dot"></span>Pago vía PayPal</div>
+      <div class="perk"><span class="perk-dot"></span>Posibilidad de crecer con el equipo</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 08 NORMAS -->
+<section class="section">
+  <div class="section-label">08 — Normas del equipo</div>
+  <h2>Importante</h2>
+
+  <div class="normas-grid">
+    <div class="norma-card warn">
+      <div class="ni">⚠️</div>
+      <h4>Hora límite inamovible</h4>
+      <p>Los 3 videos editados deben estar en el Drive antes de las 4:00 PM hora de Lima del día siguiente. Retrasos frecuentes pueden ser causa de finalización de la colaboración.</p>
+    </div>
+    <div class="norma-card warn">
+      <div class="ni">⚠️</div>
+      <h4>Confirma siempre la recepción</h4>
+      <p>Cada vez que recibas los materiales del día, confirma de inmediato. Si no llegan a las 8:00 PM, comunícalo al equipo enseguida.</p>
+    </div>
+    <div class="norma-card info">
+      <div class="ni">🎯</div>
+      <h4>Comunicación directa y clara</h4>
+      <p>Si tienes dudas sobre un video, el estilo o el guión, pregunta antes de editar. Es mejor preguntar que entregar algo que deba rehacerse.</p>
+    </div>
+    <div class="norma-card grow">
+      <div class="ni">📈</div>
+      <h4>Crecimiento juntos</h4>
+      <p>Los editores que entiendan el estilo y sean consistentes tienen oportunidad de crecer con el equipo a medida que la cuenta escale. Esto es una colaboración, no solo un trabajo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="ft-brand">Yolanda<span>MindMaster</span></div>
+    <p style="margin-top:4px;">Coaching para neurodivergentes · @yolandamindmaster</p>
+  </div>
+  <p>TikTok & Instagram · @yolandamindmaster</p>
+</footer>
+
+</body>
+</html>
